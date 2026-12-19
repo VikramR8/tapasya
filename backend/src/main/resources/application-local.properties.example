@@ -1,0 +1,6 @@
+# Copy this file to application-local.properties (in this same folder)
+# and fill in your real MySQL credentials. application-local.properties is gitignored.
+
+spring.datasource.url=jdbc:mysql://localhost:3306/tapasya_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
+spring.datasource.username=root
+spring.datasource.password=root
