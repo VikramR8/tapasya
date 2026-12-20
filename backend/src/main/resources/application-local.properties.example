@@ -1,6 +1,14 @@
 # Copy this file to application-local.properties (in this same folder)
-# and fill in your real MySQL credentials. application-local.properties is gitignored.
+# and fill in your real local credentials. application-local.properties is gitignored.
 
 spring.datasource.url=jdbc:mysql://localhost:3306/tapasya_db?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=UTC
 spring.datasource.username=root
-spring.datasource.password=root
+spring.datasource.password=YOUR_MYSQL_PASSWORD
+
+# At least 32 characters (256 bits) for HS256 JWT signing
+app.jwt.secret=REPLACE_WITH_AT_LEAST_32_CHAR_RANDOM_SECRET_KEY
+
+# Optional: Cloudinary credentials for profile picture upload
+# app.cloudinary.cloud-name=your_cloud_name
+# app.cloudinary.api-key=your_api_key
+# app.cloudinary.api-secret=your_api_secret
