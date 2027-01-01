@@ -130,8 +130,8 @@ class ProgressServiceTest {
     void logAttemptCreatesFirstSolveAndPreservesExistingNotesOnRevisionWhenOmitted() {
         User user = User.builder()
                 .id(1L)
-                .username("vikram")
-                .email("vikram@test.com")
+                .username("johndoe")
+                .email("johndoe@mail.com")
                 .passwordHash("hash")
                 .role(Role.USER)
                 .build();

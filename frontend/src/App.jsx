@@ -1,122 +1,176 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useCallback, useEffect, useState } from "react"
+import { AnimatePresence, MotionConfig, motion } from "framer-motion"
+import { fetchDashboard } from "@/api/tapasyaApi"
+import { TapasyaMark } from "@/components/brand/PlatformLogos"
+import { AppShell } from "@/components/layout/AppShell"
+import { LenisProvider } from "@/components/motion/LenisProvider"
+import { useAuth } from "@/context/AuthContext"
+import { AuthPage } from "@/pages/AuthPage"
+import { DashboardPage } from "@/pages/DashboardPage"
+import { LandingPage } from "@/pages/LandingPage"
+import { ProblemsPage } from "@/pages/ProblemsPage"
+import { ProfilePage } from "@/pages/ProfilePage"
+import { RevisionsPage } from "@/pages/RevisionsPage"
+import { RoadmapPage } from "@/pages/RoadmapPage"
 
-function App() {
-  const [count, setCount] = useState(0)
+const APP_PATHS = new Set(["/problems", "/dashboard", "/revisions", "/roadmap", "/profile"])
+const ALL_PATHS = new Set(["/", "/auth", ...APP_PATHS])
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+function normalizePath(raw) {
+  if (raw === "/overview") return "/dashboard"
+  return ALL_PATHS.has(raw) ? raw : "/"
 }
 
-export default App
+export default function App() {
+  const { isAuthenticated, initializing } = useAuth()
+  const [path, setPath] = useState(() => normalizePath(window.location.pathname))
+  const [stats, setStats] = useState(null)
+  const [refreshKey, setRefreshKey] = useState(0)
+  const [problemFilters, setProblemFilters] = useState(null)
+
+  useEffect(() => {
+    const onPopState = () => setPath(normalizePath(window.location.pathname))
+    window.addEventListener("popstate", onPopState)
+    return () => window.removeEventListener("popstate", onPopState)
+  }, [])
+
+  const navigate = useCallback((target) => {
+    const next = normalizePath(target)
+    if (next !== "/problems") {
+      setProblemFilters(null)
+    }
+    if (window.location.pathname !== next) {
+      window.history.pushState({}, "", next)
+    }
+    setPath(next)
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [])
+
+  const handleFilterProblems = useCallback((filters) => {
+    setProblemFilters(filters)
+    if (window.location.pathname !== "/problems") {
+      window.history.pushState({}, "", "/problems")
+    }
+    setPath("/problems")
+    window.scrollTo({ top: 0, behavior: "instant" })
+  }, [])
+
+  const handleDataChanged = useCallback(() => {
+    setRefreshKey((k) => k + 1)
+  }, [])
+
+  useEffect(() => {
+    if (!isAuthenticated) return
+    let cancelled = false
+    fetchDashboard()
+      .then((dash) => {
+        if (!cancelled) setStats(dash)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [isAuthenticated, refreshKey])
+
+  if (initializing) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#0C0B0A] text-[#F4F1EA]">
+        <div className="animate-pulse">
+          <TapasyaMark className="size-10" />
+        </div>
+        <div className="font-mono-meta text-[10px] text-[#A69E92]">
+          Loading Tapasya
+        </div>
+      </div>
+    )
+  }
+
+  let view
+  if (path === "/") {
+    // Public landing page — accessible freely to BOTH logged-out and logged-in users!
+    view = (
+      <motion.div
+        key="landing"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <LandingPage isAuthenticated={isAuthenticated} onNavigate={navigate} />
+      </motion.div>
+    )
+  } else if (!isAuthenticated) {
+    view = (
+      <motion.div
+        key="auth"
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <AuthPage
+          onSuccess={() => navigate("/dashboard")}
+          onBackHome={() => navigate("/")}
+        />
+      </motion.div>
+    )
+  } else {
+    const activeAppPath = path === "/auth" ? "/dashboard" : path
+    view = (
+      <motion.div
+        key="app-shell"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <AppShell path={activeAppPath} onNavigate={navigate} stats={stats}>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeAppPath}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              {activeAppPath === "/dashboard" && (
+                <DashboardPage
+                  onNavigate={navigate}
+                  onFilterProblems={handleFilterProblems}
+                  onStatsLoaded={setStats}
+                  onDataChanged={handleDataChanged}
+                  refreshKey={refreshKey}
+                />
+              )}
+              {activeAppPath === "/problems" && (
+                <ProblemsPage
+                  key={JSON.stringify(problemFilters || {})}
+                  initialFilters={problemFilters}
+                  onDataChanged={handleDataChanged}
+                />
+              )}
+              {activeAppPath === "/revisions" && (
+                <RevisionsPage onDataChanged={handleDataChanged} />
+              )}
+              {activeAppPath === "/roadmap" && (
+                <RoadmapPage
+                  onFilterProblems={handleFilterProblems}
+                  refreshKey={refreshKey}
+                />
+              )}
+              {activeAppPath === "/profile" && <ProfilePage />}
+            </motion.div>
+          </AnimatePresence>
+        </AppShell>
+      </motion.div>
+    )
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <LenisProvider>
+        <AnimatePresence mode="wait">{view}</AnimatePresence>
+      </LenisProvider>
+    </MotionConfig>
+  )
+}

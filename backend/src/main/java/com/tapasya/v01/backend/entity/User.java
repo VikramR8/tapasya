@@ -50,6 +50,24 @@ public class User {
     @Column(name = "full_name", length = 100)
     private String fullName;
 
+    @Column(length = 280)
+    private String bio;
+
+    @Column(length = 140)
+    private String college;
+
+    @Column(length = 100)
+    private String location;
+
+    @Column(length = 400)
+    private String skills;
+
+    @Column(name = "github_url", length = 255)
+    private String githubUrl;
+
+    @Column(name = "linkedin_url", length = 255)
+    private String linkedinUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     @Builder.Default

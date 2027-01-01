@@ -14,6 +14,7 @@ public record DashboardResponse(
         int longestStreak,
         int totalActiveDays,
         boolean solvedToday,
+        TodayProgressDto today,
         List<DifficultyBreakdownDto> byDifficulty,
         List<PlatformBreakdownDto> byPlatform,
         List<DomainBreakdownDto> byDomain

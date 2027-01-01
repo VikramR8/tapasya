@@ -35,6 +35,18 @@ public interface ActivityLogRepository extends JpaRepository<ActivityLog, Long> 
             """)
     List<LocalDate> findDistinctActivityDatesDesc(@Param("userId") Long userId);
 
+    @Query("""
+            SELECT a FROM ActivityLog a
+            JOIN FETCH a.question q
+            WHERE a.user.id = :userId
+              AND a.activityDate = :date
+            ORDER BY a.createdAt ASC
+            """)
+    List<ActivityLog> findByUserIdAndActivityDateWithQuestion(
+            @Param("userId") Long userId,
+            @Param("date") LocalDate date
+    );
+
     interface DailyActivityProjection {
         LocalDate getActivityDate();
 

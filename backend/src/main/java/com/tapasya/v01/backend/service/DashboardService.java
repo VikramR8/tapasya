@@ -7,11 +7,14 @@ import com.tapasya.v01.backend.dto.dashboard.HeatmapDayDto;
 import com.tapasya.v01.backend.dto.dashboard.HeatmapResponse;
 import com.tapasya.v01.backend.dto.dashboard.PatternBreakdownDto;
 import com.tapasya.v01.backend.dto.dashboard.PlatformBreakdownDto;
+import com.tapasya.v01.backend.dto.dashboard.TodayProgressDto;
+import com.tapasya.v01.backend.entity.ActivityLog;
 import com.tapasya.v01.backend.entity.Difficulty;
 import com.tapasya.v01.backend.entity.Pattern;
 import com.tapasya.v01.backend.entity.Platform;
 import com.tapasya.v01.backend.entity.ProgressStatus;
 import com.tapasya.v01.backend.entity.Question;
+import com.tapasya.v01.backend.entity.SolveMode;
 import com.tapasya.v01.backend.entity.UserQuestionProgress;
 import com.tapasya.v01.backend.exception.BadRequestException;
 import com.tapasya.v01.backend.repository.ActivityLogRepository;
@@ -23,6 +26,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
@@ -53,6 +57,8 @@ public class DashboardService {
                 ProgressStatus.MASTERED
         );
         List<LocalDate> activeDatesDesc = activityLogRepository.findDistinctActivityDatesDesc(userId);
+        List<ActivityLog> todayLogs = activityLogRepository.findByUserIdAndActivityDateWithQuestion(userId, today);
+        TodayProgressDto todayProgress = buildTodayProgress(todayLogs);
 
         BucketCounter overall = new BucketCounter();
         Map<Difficulty, BucketCounter> difficultyBuckets = initEnumBuckets(Difficulty.class);
@@ -120,9 +126,61 @@ public class DashboardService {
                 streaks.longestStreak(),
                 activeDatesDesc.size(),
                 streaks.solvedToday(),
+                todayProgress,
                 byDifficulty,
                 byPlatform,
                 byDomain
+        );
+    }
+
+    private TodayProgressDto buildTodayProgress(List<ActivityLog> todayLogs) {
+        Set<Long> uniqueLc = new HashSet<>();
+        Set<Long> uniqueGfg = new HashSet<>();
+        Set<Long> uniqueAll = new HashSet<>();
+        int independent = 0;
+        int usedHint = 0;
+        int readSolution = 0;
+        int[] hourlyBuckets = new int[24];
+        ZoneId zone = ZoneId.systemDefault();
+
+        for (ActivityLog logEntry : todayLogs) {
+            Question q = logEntry.getQuestion();
+            uniqueAll.add(q.getId());
+            if (q.getPlatform() == Platform.LEETCODE) {
+                uniqueLc.add(q.getId());
+            } else if (q.getPlatform() == Platform.GFG) {
+                uniqueGfg.add(q.getId());
+            }
+            if (logEntry.getSolveMode() == SolveMode.INDEPENDENT) {
+                independent++;
+            } else if (logEntry.getSolveMode() == SolveMode.USED_HINT) {
+                usedHint++;
+            } else if (logEntry.getSolveMode() == SolveMode.READ_SOLUTION) {
+                readSolution++;
+            }
+            if (logEntry.getCreatedAt() != null) {
+                int hour = logEntry.getCreatedAt().atZone(zone).getHour();
+                hourlyBuckets[hour]++;
+            }
+        }
+
+        List<TodayProgressDto.HourlyActivityDto> hourly = new ArrayList<>(24);
+        for (int h = 0; h < 24; h++) {
+            String label = h == 0 ? "12a" : h < 12 ? h + "a" : h == 12 ? "12p" : (h - 12) + "p";
+            hourly.add(new TodayProgressDto.HourlyActivityDto(h, label, hourlyBuckets[h]));
+        }
+
+        return new TodayProgressDto(
+                todayLogs.size(),
+                uniqueAll.size(),
+                uniqueLc.size(),
+                uniqueGfg.size(),
+                3,
+                2,
+                independent,
+                usedHint,
+                readSolution,
+                hourly
         );
     }
 

@@ -69,9 +69,8 @@ public class CloudinaryService {
 
     public CloudinaryUploadResult uploadImage(MultipartFile file) {
         if (!isConfigured()) {
-            throw new BadRequestException(
-                    "Cloudinary is not configured yet. Add app.cloudinary.cloud-name, api-key, and api-secret in application-local.properties"
-            );
+            log.warn("Avatar upload requested, but Cloudinary credentials are missing in application-local.properties");
+            throw new BadRequestException("Profile picture uploads are not configured yet.");
         }
         validateImageFile(file);
 
