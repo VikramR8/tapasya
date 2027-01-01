@@ -2,11 +2,12 @@ import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react"
 import { fetchDashboard } from "@/api/tapasyaApi"
+import { LayerBadge } from "@/components/ui/badges"
 import { Card } from "@/components/ui/primitives"
 
 const EASE = [0.22, 1, 0.36, 1]
 
-export function RoadmapPage({ onFilterProblems, refreshKey }) {
+export function RoadmapPage({ onNavigate, onFilterProblems, refreshKey }) {
   const [dashboard, setDashboard] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState("")
@@ -149,13 +150,14 @@ export function RoadmapPage({ onFilterProblems, refreshKey }) {
                 <div className="p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-heading text-[11px] font-semibold text-muted-foreground tabular-nums">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[11px] font-semibold text-gold tabular-nums">
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <h2 className="truncate font-heading text-base font-semibold tracking-tight text-foreground">
+                        <h2 className="truncate font-heading text-xl font-semibold tracking-tight text-foreground">
                           {domain.name}
                         </h2>
+                        <LayerBadge layer={domain.layer} />
                       </div>
                       <p className="mt-1 text-xs text-muted-foreground tabular-nums">
                         {domain.solved} / {domain.total} solved · {domain.mastered} mastered · {domain.patterns?.length || 0} patterns
@@ -194,10 +196,14 @@ export function RoadmapPage({ onFilterProblems, refreshKey }) {
                     </button>
                     <button
                       type="button"
-                      onClick={() => onFilterProblems?.({ domain: domain.slug })}
+                      onClick={() =>
+                        onNavigate
+                          ? onNavigate(`/topics/${domain.slug}`)
+                          : onFilterProblems?.({ domain: domain.slug })
+                      }
                       className="inline-flex items-center gap-1 font-medium text-primary hover:underline"
                     >
-                      Practice domain
+                      Open topic
                       <ArrowUpRight className="size-3.5" />
                     </button>
                   </div>

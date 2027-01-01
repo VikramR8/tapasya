@@ -282,6 +282,7 @@ public class DashboardService {
                             domain.getId(),
                             domain.getName(),
                             domain.getSlug(),
+                            domain.getLayer(),
                             counter.total,
                             counter.solved,
                             counter.mastered,

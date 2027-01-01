@@ -76,17 +76,17 @@ export function AuthPage({ onSuccess, onBackHome }) {
   }
 
   return (
-    <div className="dark relative grid min-h-screen bg-[#0C0B0A] text-[#F4F1EA] lg:grid-cols-[1.08fr_0.92fr]">
+    <div className="dark relative grid min-h-screen bg-[#0B1120] text-[#E2E8F0] lg:grid-cols-[1.08fr_0.92fr]">
       <div aria-hidden="true" className="film-grain fixed inset-0 z-0" />
 
       {/* Editorial Left Column */}
-      <div className="relative z-10 hidden flex-col justify-between overflow-hidden border-r border-[#D4AF37]/15 bg-[#110F0D] px-14 py-12 lg:flex">
+      <div className="relative z-10 hidden flex-col justify-between overflow-hidden border-r border-[#38BDF8]/15 bg-[#0E1626] px-14 py-12 lg:flex">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 50% at 30% 40%, rgba(74, 21, 37, 0.36) 0%, transparent 72%)",
+              "radial-gradient(60% 50% at 30% 40%, rgba(167, 139, 250, 0.36) 0%, transparent 72%)",
           }}
         />
 
@@ -97,14 +97,14 @@ export function AuthPage({ onSuccess, onBackHome }) {
             className="flex items-center gap-2.5 text-left"
           >
             <TapasyaMark className="size-7" />
-            <span className="font-display text-xl font-semibold tracking-tight text-[#F4F1EA]">
+            <span className="font-display text-xl font-semibold tracking-tight text-[#E2E8F0]">
               Tapasya
             </span>
           </button>
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-1.5 font-mono-meta text-[10px] text-[#A69E92] transition-colors hover:text-[#E8D5B5]"
+            className="inline-flex items-center gap-1.5 font-mono-meta text-[10px] text-[#94A3B8] transition-colors hover:text-[#A78BFA]"
           >
             <ArrowLeft className="size-3" />
             Home
@@ -118,29 +118,29 @@ export function AuthPage({ onSuccess, onBackHome }) {
           className="relative max-w-lg space-y-10"
         >
           <div className="space-y-4">
-            <div className="font-mono-meta text-[10px] text-[#D4AF37]">
+            <div className="font-mono-meta text-[10px] text-[#38BDF8]">
               DSA Practice &amp; Spaced Repetition
             </div>
-            <h1 className="font-display text-5xl font-medium leading-[1.06] tracking-tight text-[#F4F1EA]">
-              Disciplined problem solving, <span className="italic text-[#D4AF37]">scheduled</span> with precision.
+            <h1 className="font-display text-5xl font-medium leading-[1.06] tracking-tight text-[#E2E8F0]">
+              Disciplined problem solving, <span className="italic text-[#38BDF8]">scheduled</span> with precision.
             </h1>
-            <p className="text-sm leading-[1.75] text-[#A69E92]">
-              Track 350 curated LeetCode and GeeksforGeeks problems across 11 core domains. Log how honestly you solved each one and let Tapasya surface the right review on the right day.
+            <p className="text-sm leading-[1.75] text-[#94A3B8]">
+              Track 436 curated LeetCode, GeeksforGeeks, CSES, and CP-Algorithms problems across 16 pattern domains and 3 mastery layers.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#D4AF37]/15 bg-[#161412]/80 p-5">
-            <div className="font-mono-meta mb-3 text-[10px] text-[#A69E92]">
+          <div className="rounded-2xl border border-[#38BDF8]/15 bg-[#151F32]/80 p-5">
+            <div className="font-mono-meta mb-3 text-[10px] text-[#94A3B8]">
               Revision Schedule Rules
             </div>
-            <div className="divide-y divide-[#D4AF37]/12">
+            <div className="divide-y divide-[#38BDF8]/12">
               {CADENCE_STEPS.map((item) => (
                 <div key={item.step} className="flex items-center justify-between py-2.5 text-sm">
                   <div>
-                    <div className="font-medium text-[#F4F1EA]">{item.step}</div>
-                    <div className="text-xs text-[#A69E92]">{item.note}</div>
+                    <div className="font-medium text-[#E2E8F0]">{item.step}</div>
+                    <div className="text-xs text-[#94A3B8]">{item.note}</div>
                   </div>
-                  <span className="rounded-md border border-[#D4AF37]/25 bg-[#D4AF37]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#E8D5B5]">
+                  <span className="rounded-md border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2 py-0.5 font-mono text-[10px] font-medium text-[#A78BFA]">
                     {item.interval}
                   </span>
                 </div>
@@ -149,8 +149,8 @@ export function AuthPage({ onSuccess, onBackHome }) {
           </div>
         </motion.div>
 
-        <div className="relative flex items-center gap-2 text-xs text-[#A69E92]">
-          <ShieldCheck className="size-4 text-[#D4AF37]" />
+        <div className="relative flex items-center gap-2 text-xs text-[#94A3B8]">
+          <ShieldCheck className="size-4 text-[#38BDF8]" />
           Your progress, streaks, and notes stay private to your account.
         </div>
       </div>
@@ -170,14 +170,14 @@ export function AuthPage({ onSuccess, onBackHome }) {
               className="flex items-center gap-2.5"
             >
               <TapasyaMark className="size-7" />
-              <span className="font-display text-xl font-semibold text-[#F4F1EA]">
+              <span className="font-display text-xl font-semibold text-[#E2E8F0]">
                 Tapasya
               </span>
             </button>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex items-center gap-1 font-mono-meta text-[10px] text-[#A69E92] hover:text-[#E8D5B5]"
+              className="inline-flex items-center gap-1 font-mono-meta text-[10px] text-[#94A3B8] hover:text-[#A78BFA]"
             >
               <ArrowLeft className="size-3" />
               Home
@@ -185,18 +185,18 @@ export function AuthPage({ onSuccess, onBackHome }) {
           </div>
 
           <div className="space-y-1.5">
-            <h2 className="font-display text-4xl font-medium tracking-tight text-[#F4F1EA]">
+            <h2 className="font-display text-4xl font-medium tracking-tight text-[#E2E8F0]">
               {mode === "login" ? "Welcome back" : "Create your account"}
             </h2>
-            <p className="text-sm text-[#A69E92]">
+            <p className="text-sm text-[#94A3B8]">
               {mode === "login"
                 ? "Sign in to continue your daily revision queue."
-                : "Start tracking all 350 DSA problems."}
+                : "Start tracking all 436 DSA problems and guides."}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#D4AF37]/15 bg-[#161412] p-6">
-            <div className="mb-6 grid grid-cols-2 rounded-lg border border-[#D4AF37]/15 bg-[#0C0B0A] p-1">
+          <div className="rounded-2xl border border-[#38BDF8]/15 bg-[#151F32] p-6">
+            <div className="mb-6 grid grid-cols-2 rounded-lg border border-[#38BDF8]/15 bg-[#0B1120] p-1">
               {[
                 { key: "login", label: "Sign In" },
                 { key: "register", label: "Register" },
@@ -208,14 +208,14 @@ export function AuthPage({ onSuccess, onBackHome }) {
                     type="button"
                     onClick={() => switchMode(tab.key)}
                     className={`relative rounded-md py-1.5 text-xs font-semibold transition-colors ${
-                      active ? "text-[#0C0B0A]" : "text-[#A69E92] hover:text-[#F4F1EA]"
+                      active ? "text-[#0B1120]" : "text-[#94A3B8] hover:text-[#E2E8F0]"
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="authModePill"
                         transition={{ type: "spring", stiffness: 460, damping: 36 }}
-                        className="absolute inset-0 rounded-md bg-[#D4AF37]"
+                        className="absolute inset-0 rounded-md bg-[#38BDF8]"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -227,7 +227,7 @@ export function AuthPage({ onSuccess, onBackHome }) {
             <form onSubmit={handleSubmit} className="space-y-4">
               {mode === "login" ? (
                 <div className="space-y-1.5">
-                  <label htmlFor="auth-identifier" className="font-mono-meta text-[10px] text-[#A69E92]">
+                  <label htmlFor="auth-identifier" className="font-mono-meta text-[10px] text-[#94A3B8]">
                     Username or Email
                   </label>
                   <Input
@@ -246,7 +246,7 @@ export function AuthPage({ onSuccess, onBackHome }) {
               ) : (
                 <>
                   <div className="space-y-1.5">
-                    <label htmlFor="auth-username" className="font-mono-meta text-[10px] text-[#A69E92]">
+                    <label htmlFor="auth-username" className="font-mono-meta text-[10px] text-[#94A3B8]">
                       Username
                     </label>
                     <Input
@@ -263,7 +263,7 @@ export function AuthPage({ onSuccess, onBackHome }) {
                     )}
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="auth-fullname" className="font-mono-meta text-[10px] text-[#A69E92]">
+                    <label htmlFor="auth-fullname" className="font-mono-meta text-[10px] text-[#94A3B8]">
                       Full Name (optional)
                     </label>
                     <Input
@@ -279,7 +279,7 @@ export function AuthPage({ onSuccess, onBackHome }) {
                     )}
                   </div>
                   <div className="space-y-1.5">
-                    <label htmlFor="auth-email" className="font-mono-meta text-[10px] text-[#A69E92]">
+                    <label htmlFor="auth-email" className="font-mono-meta text-[10px] text-[#94A3B8]">
                       Email
                     </label>
                     <Input
@@ -299,7 +299,7 @@ export function AuthPage({ onSuccess, onBackHome }) {
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="auth-password" className="font-mono-meta text-[10px] text-[#A69E92]">
+                <label htmlFor="auth-password" className="font-mono-meta text-[10px] text-[#94A3B8]">
                   Password
                 </label>
                 <Input

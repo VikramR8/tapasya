@@ -13,7 +13,7 @@ import {
   RefreshCw,
 } from "lucide-react"
 import { fetchDashboard, fetchHeatmap, fetchRevisions } from "@/api/tapasyaApi"
-import { GfgLogo, LeetCodeLogo } from "@/components/brand/PlatformLogos"
+import { GfgLogo, LeetCodeLogo, PlatformLogo } from "@/components/brand/PlatformLogos"
 import { ActivityChart } from "@/components/charts/ActivityChart"
 import { ActivityHeatmap } from "@/components/charts/ActivityHeatmap"
 import { MasteryRing, ProgressRing } from "@/components/charts/ProgressRing"
@@ -57,14 +57,21 @@ const DIFF_META = {
   },
   HARD: {
     label: "Hard",
-    bar: "bg-[#8C2D46] dark:bg-[#C25A75]",
-    dot: "bg-[#8C2D46] dark:bg-[#C25A75]",
+    bar: "bg-rose-600 dark:bg-rose-400",
+    dot: "bg-rose-600 dark:bg-rose-400",
+  },
+  MASTER: {
+    label: "Master",
+    bar: "bg-[#A78BFA]",
+    dot: "bg-[#A78BFA]",
   },
 }
 
 const PLAT_META = {
   LEETCODE: { label: "LeetCode", bar: "bg-[#FFA116]" },
   GFG: { label: "GeeksforGeeks", bar: "bg-[#2F8D46]" },
+  CSES: { label: "CSES", bar: "bg-[#38BDF8]" },
+  CP_ALGORITHMS: { label: "CP-Algorithms", bar: "bg-[#A78BFA]" },
 }
 
 export function DashboardPage({ onNavigate, onFilterProblems, onStatsLoaded, onDataChanged, refreshKey }) {
@@ -536,10 +543,10 @@ export function DashboardPage({ onNavigate, onFilterProblems, onStatsLoaded, onD
                     </div>
                     <button
                       type="button"
-                      onClick={() => onNavigate("/roadmap")}
+                      onClick={() => onNavigate("/topics")}
                       className="text-xs font-medium text-primary hover:underline"
                     >
-                      11-domain roadmap →
+                      {dashboard.byDomain?.length || 16}-topic workspaces →
                     </button>
                   </div>
 
@@ -601,11 +608,10 @@ export function DashboardPage({ onNavigate, onFilterProblems, onStatsLoaded, onD
                                 className="flex items-center gap-2 font-medium text-foreground transition-colors group-hover:text-primary"
                                 title={meta.label}
                               >
-                                {row.platform === "LEETCODE" ? (
-                                  <LeetCodeLogo className="size-4 shrink-0" />
-                                ) : (
-                                  <GfgLogo className="size-5 shrink-0" />
-                                )}
+                                <PlatformLogo
+                                  platform={row.platform}
+                                  className={row.platform === "GFG" ? "size-5 shrink-0" : "size-4 shrink-0"}
+                                />
                                 <span>{meta.label}</span>
                               </span>
                               <span className="text-muted-foreground tabular-nums">

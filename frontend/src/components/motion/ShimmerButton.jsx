@@ -32,8 +32,8 @@ export function ShimmerButton({
 
   const variantClass =
     variant === "gold"
-      ? "bg-[#D4AF37] text-[#0C0B0A] hover:bg-[#E8D5B5] border border-[#E8D5B5]/40"
-      : "bg-[#161412] text-[#F4F1EA] hover:bg-[#1E1A17] border border-[#D4AF37]/30 hover:border-[#D4AF37]/60"
+      ? "bg-[#38BDF8] text-[#0B1120] hover:bg-[#A78BFA] border border-[#A78BFA]/40"
+      : "bg-[#151F32] text-[#E2E8F0] hover:bg-[#1D2B45] border border-[#38BDF8]/30 hover:border-[#38BDF8]/60"
 
   return (
     <animated.button
@@ -50,7 +50,7 @@ export function ShimmerButton({
       }}
       data-cursor="magnetic"
       className={cn(
-        "shimmer-sweep relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#D4AF37]/50 focus-visible:outline-none",
+        "shimmer-sweep relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#38BDF8]/50 focus-visible:outline-none",
         variantClass,
         className
       )}

@@ -38,7 +38,7 @@ export function MagneticDock({ isAuthenticated, onNavigate }) {
         pointerEvents: visible ? "auto" : "none",
       }}
       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-[#D4AF37]/25 bg-[#161412]/90 p-1.5 backdrop-blur-md sm:flex"
+      className="fixed bottom-5 left-1/2 z-40 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-[#38BDF8]/25 bg-[#151F32]/90 p-1.5 backdrop-blur-md sm:flex"
       style={{ boxShadow: "0 18px 42px rgba(0,0,0,0.45)" }}
     >
       {items.map((item, idx) => {
@@ -57,8 +57,8 @@ export function MagneticDock({ isAuthenticated, onNavigate }) {
             transition={{ type: "spring", stiffness: 420, damping: 24 }}
             className={`group relative flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors ${
               item.accent
-                ? "bg-[#D4AF37] text-[#0C0B0A] hover:bg-[#E8D5B5]"
-                : "text-[#A69E92] hover:bg-[#D4AF37]/10 hover:text-[#F4F1EA]"
+                ? "bg-[#38BDF8] text-[#0B1120] hover:bg-[#A78BFA]"
+                : "text-[#94A3B8] hover:bg-[#38BDF8]/10 hover:text-[#E2E8F0]"
             }`}
           >
             <Icon className="size-3.5 shrink-0" />

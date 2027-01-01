@@ -1,22 +1,25 @@
 import { useEffect, useMemo, useState } from "react"
 import { motion } from "framer-motion"
 import {
+  ArrowUpRight,
   ChevronDown,
   ChevronRight,
   ExternalLink,
+  Eye,
+  EyeOff,
   FilterX,
   Search,
   StickyNote,
 } from "lucide-react"
 import { fetchPatterns, fetchQuestions } from "@/api/tapasyaApi"
 import { LogAttemptModal } from "@/components/modals/LogAttemptModal"
-import { DifficultyBadge, PlatformPill, StatusBadge } from "@/components/ui/badges"
+import { DifficultyBadge, LayerBadge, PlatformPill, StatusBadge } from "@/components/ui/badges"
 import { Button } from "@/components/ui/button"
 import { Card, Input, Select } from "@/components/ui/primitives"
 
 const EASE = [0.22, 1, 0.36, 1]
 
-export function ProblemsPage({ initialFilters, onDataChanged }) {
+export function ProblemsPage({ initialFilters, onNavigate, onDataChanged }) {
   const [domains, setDomains] = useState([])
   const [questions, setQuestions] = useState([])
   const [loading, setLoading] = useState(true)
@@ -26,10 +29,12 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
   const [pattern, setPattern] = useState(initialFilters?.pattern || "")
   const [difficulty, setDifficulty] = useState(initialFilters?.difficulty || "")
   const [platform, setPlatform] = useState(initialFilters?.platform || "")
+  const [layer, setLayer] = useState(initialFilters?.layer || "")
   const [status, setStatus] = useState(initialFilters?.status || "")
   const [search, setSearch] = useState("")
 
   const [collapsedDomains, setCollapsedDomains] = useState(() => new Set())
+  const [revealedTricks, setRevealedTricks] = useState(() => new Set())
   const [activeQuestion, setActiveQuestion] = useState(null)
 
   useEffect(() => {
@@ -61,6 +66,7 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
     return questions.filter((q) => {
       if (difficulty && q.difficulty !== difficulty) return false
       if (platform && q.platform !== platform) return false
+      if (layer && q.layer !== layer) return false
       if (status && q.status !== status) return false
       if (domain && !q.patterns.some((p) => p.domainSlug === domain)) return false
       if (pattern && !q.patterns.some((p) => p.slug === pattern)) return false
@@ -74,7 +80,7 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
       }
       return true
     })
-  }, [questions, domain, pattern, difficulty, platform, status, search])
+  }, [questions, domain, pattern, difficulty, platform, layer, status, search])
 
   const groupedByDomain = useMemo(() => {
     const map = new Map()
@@ -94,15 +100,25 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
     return [...map.values()].filter((group) => group.items.length > 0)
   }, [domains, filteredQuestions])
 
-  const hasFilters = Boolean(domain || pattern || difficulty || platform || status || search.trim())
+  const hasFilters = Boolean(domain || pattern || difficulty || platform || layer || status || search.trim())
 
   const clearFilters = () => {
     setDomain("")
     setPattern("")
     setDifficulty("")
     setPlatform("")
+    setLayer("")
     setStatus("")
     setSearch("")
+  }
+
+  const toggleTrick = (key) => {
+    setRevealedTricks((prev) => {
+      const next = new Set(prev)
+      if (next.has(key)) next.delete(key)
+      else next.add(key)
+      return next
+    })
   }
 
   const toggleDomainCollapse = (slug) => {
@@ -234,6 +250,7 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
               <option value="EASY">Easy</option>
               <option value="MEDIUM">Medium</option>
               <option value="HARD">Hard</option>
+              <option value="MASTER">Master</option>
             </Select>
 
             <Select
@@ -244,6 +261,19 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
               <option value="">All Platforms</option>
               <option value="LEETCODE">LeetCode</option>
               <option value="GFG">GeeksforGeeks</option>
+              <option value="CSES">CSES</option>
+              <option value="CP_ALGORITHMS">CP-Algorithms</option>
+            </Select>
+
+            <Select
+              aria-label="Filter by layer"
+              value={layer}
+              onChange={(e) => setLayer(e.target.value)}
+            >
+              <option value="">All Layers</option>
+              <option value="CORE">Layer 1: Core</option>
+              <option value="INTERVIEW">Layer 2: Interview</option>
+              <option value="GOD_TIER">Layer 3: God-Tier</option>
             </Select>
 
             <Select
@@ -274,36 +304,46 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
 
             return (
               <Card key={d.slug} className="overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => toggleDomainCollapse(d.slug)}
-                  className="flex w-full items-center justify-between gap-4 border-b border-border/80 bg-muted/30 px-5 py-3.5 text-left transition-colors hover:bg-muted/55"
-                >
-                  <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/80 bg-muted/30 px-5 py-3.5 transition-colors hover:bg-muted/55">
+                  <button
+                    type="button"
+                    onClick={() => toggleDomainCollapse(d.slug)}
+                    className="flex items-center gap-2.5 text-left"
+                  >
                     {isCollapsed ? (
                       <ChevronRight className="size-4 text-muted-foreground" />
                     ) : (
                       <ChevronDown className="size-4 text-muted-foreground" />
                     )}
-                    <span className="font-heading text-sm font-semibold tracking-tight text-foreground">
+                    <span className="font-heading text-base font-semibold tracking-tight text-foreground">
                       {d.name}
                     </span>
                     <span className="text-xs text-muted-foreground tabular-nums">
                       {groupSolved} / {items.length} solved
                     </span>
-                  </div>
+                  </button>
                   <div className="flex items-center gap-3">
+                    {onNavigate && (
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(`/topics/${d.slug}`)}
+                        className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.06em] text-gold uppercase hover:underline"
+                      >
+                        Open topic
+                        <ArrowUpRight className="size-3" />
+                      </button>
+                    )}
                     <div className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-muted sm:block">
                       <div
                         className="h-full rounded-full bg-primary transition-all duration-500"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <span className="w-9 text-right font-heading text-xs font-semibold text-muted-foreground tabular-nums">
+                    <span className="w-9 text-right font-mono text-xs font-semibold text-muted-foreground tabular-nums">
                       {pct}%
                     </span>
                   </div>
-                </button>
+                </div>
 
                 {!isCollapsed && (
                   <div className="overflow-x-auto">
@@ -350,9 +390,25 @@ export function ProblemsPage({ initialFilters, onDataChanged }) {
                                     />
                                   )}
                                 </div>
-                                <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                                  {q.patterns.map((p) => p.name).join(" · ")}
+                                <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+                                  <span className="truncate">{q.patterns.map((p) => p.name).join(" · ")}</span>
+                                  {q.layer === "GOD_TIER" && <LayerBadge layer="GOD_TIER" />}
+                                  {q.keyTrick && (
+                                    <button
+                                      type="button"
+                                      onClick={() => toggleTrick(q.externalKey)}
+                                      className="inline-flex items-center gap-1 font-mono text-[9px] tracking-[0.06em] text-gold uppercase hover:underline"
+                                    >
+                                      {revealedTricks.has(q.externalKey) ? <EyeOff className="size-2.5" /> : <Eye className="size-2.5" />}
+                                      {revealedTricks.has(q.externalKey) ? "Hide" : "Trick"}
+                                    </button>
+                                  )}
                                 </div>
+                                {q.keyTrick && revealedTricks.has(q.externalKey) && (
+                                  <p className="mt-1.5 rounded-md border border-gold/20 bg-background/60 px-2.5 py-1.5 text-[11px] leading-relaxed text-foreground/90">
+                                    {q.keyTrick}
+                                  </p>
+                                )}
                               </td>
                               <td className="px-3 py-3.5">
                                 <PlatformPill platform={q.platform} href={q.problemUrl} />

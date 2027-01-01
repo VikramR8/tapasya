@@ -38,10 +38,10 @@ export function MagneticCursor() {
         ring.style.width = expanded ? "48px" : "28px"
         ring.style.height = expanded ? "48px" : "28px"
         ring.style.borderColor = expanded
-          ? "rgba(212, 175, 55, 0.85)"
-          : "rgba(212, 175, 55, 0.42)"
+          ? "rgba(56, 189, 248, 0.85)"
+          : "rgba(56, 189, 248, 0.42)"
         ring.style.backgroundColor = expanded
-          ? "rgba(212, 175, 55, 0.08)"
+          ? "rgba(56, 189, 248, 0.08)"
           : "transparent"
       }
     }
@@ -75,13 +75,13 @@ export function MagneticCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[90] hidden rounded-full border border-[#D4AF37]/42 opacity-0 transition-[width,height,border-color,background-color,opacity] duration-200 md:block"
+        className="pointer-events-none fixed top-0 left-0 z-[90] hidden rounded-full border border-[#38BDF8]/42 opacity-0 transition-[width,height,border-color,background-color,opacity] duration-200 md:block"
         style={{ width: 28, height: 28, willChange: "transform" }}
       />
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[91] hidden size-1.5 rounded-full bg-[#D4AF37] opacity-0 transition-opacity duration-200 md:block"
+        className="pointer-events-none fixed top-0 left-0 z-[91] hidden size-1.5 rounded-full bg-[#38BDF8] opacity-0 transition-opacity duration-200 md:block"
         style={{ willChange: "transform" }}
       />
     </>

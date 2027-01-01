@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import {
   Flame,
   Home,
+  Layers,
   LayoutGrid,
   ListChecks,
   LogOut,
@@ -19,12 +20,14 @@ import { useTheme } from "@/context/ThemeContext"
 
 const NAV_ITEMS = [
   { path: "/dashboard", label: "Dashboard", icon: LayoutGrid },
+  { path: "/topics", label: "Topics", icon: Layers },
   { path: "/problems", label: "Problems", icon: ListChecks },
   { path: "/revisions", label: "Revisions", icon: RefreshCw, showDue: true },
   { path: "/roadmap", label: "Roadmap", icon: Map },
 ]
 
 const PAGE_TITLES = {
+  "/topics": "Topics",
   "/problems": "Problems",
   "/dashboard": "Dashboard",
   "/revisions": "Revisions",
@@ -79,7 +82,7 @@ function SidebarBody({ path, onNavigate, stats, onCloseMobile }) {
       <nav className="flex-1 space-y-1 px-3 pt-2" aria-label="Main navigation">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon
-          const active = path === item.path
+          const active = path === item.path || (item.path === "/topics" && path.startsWith("/topics/"))
           return (
             <button
               key={item.path}
@@ -183,7 +186,7 @@ function SidebarBody({ path, onNavigate, stats, onCloseMobile }) {
 
 export function AppShell({ path, onNavigate, stats, children }) {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const pageTitle = PAGE_TITLES[path] || "Tapasya"
+  const pageTitle = path.startsWith("/topics/") ? "Topic Workspace" : PAGE_TITLES[path] || "Tapasya"
 
   return (
     <div className="flex min-h-screen bg-background text-foreground">
@@ -201,7 +204,7 @@ export function AppShell({ path, onNavigate, stats, children }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
-              className="fixed inset-0 bg-[#0C0B0A]/65 backdrop-blur-[2px]"
+              className="fixed inset-0 bg-[#0B1120]/65 backdrop-blur-[2px]"
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside

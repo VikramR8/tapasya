@@ -84,7 +84,7 @@ export function RiveEmblemSlot({ riveSrc = null, className = "" }) {
         className="pointer-events-none absolute inset-6 rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgba(212,175,55,0.16) 0%, rgba(74,21,37,0.22) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(56, 189, 248,0.16) 0%, rgba(167, 139, 250,0.22) 45%, transparent 72%)",
         }}
       />
 
@@ -109,12 +109,12 @@ export function RiveEmblemSlot({ riveSrc = null, className = "" }) {
                 cx="180"
                 cy="180"
                 r="152"
-                stroke="rgba(212,175,55,0.22)"
+                stroke="rgba(56, 189, 248,0.22)"
                 strokeWidth="1"
                 strokeDasharray="2 8"
               />
-              <circle cx="180" cy="28" r="3" fill="#D4AF37" fillOpacity="0.85" />
-              <circle cx="180" cy="332" r="2" fill="#E8D5B5" fillOpacity="0.6" />
+              <circle cx="180" cy="28" r="3" fill="#38BDF8" fillOpacity="0.85" />
+              <circle cx="180" cy="332" r="2" fill="#A78BFA" fillOpacity="0.6" />
             </g>
 
             <g className="slow-orbit-reverse" style={{ transformOrigin: "180px 180px" }}>
@@ -123,10 +123,10 @@ export function RiveEmblemSlot({ riveSrc = null, className = "" }) {
                 cx="180"
                 cy="180"
                 r="122"
-                stroke="rgba(232,213,181,0.18)"
+                stroke="rgba(167, 139, 250,0.18)"
                 strokeWidth="1"
               />
-              <circle cx="302" cy="180" r="2.5" fill="#D4AF37" fillOpacity="0.7" />
+              <circle cx="302" cy="180" r="2.5" fill="#38BDF8" fillOpacity="0.7" />
             </g>
 
             {/* Sacred Lotus Petals (8-fold symmetry) */}
@@ -136,7 +136,7 @@ export function RiveEmblemSlot({ riveSrc = null, className = "" }) {
                 className="emblem-stroke"
                 d="M180 76C198 112 198 148 180 180C162 148 162 112 180 76Z"
                 transform={`rotate(${deg} 180 180)`}
-                stroke={deg % 90 === 0 ? "rgba(212,175,55,0.65)" : "rgba(232,213,181,0.28)"}
+                stroke={deg % 90 === 0 ? "rgba(56, 189, 248,0.65)" : "rgba(167, 139, 250,0.28)"}
                 strokeWidth="1.05"
               />
             ))}
@@ -145,31 +145,31 @@ export function RiveEmblemSlot({ riveSrc = null, className = "" }) {
             <path
               className="emblem-stroke"
               d="M180 116L244 180L180 244L116 180Z"
-              stroke="#E8D5B5"
+              stroke="#A78BFA"
               strokeOpacity="0.55"
               strokeWidth="1.2"
             />
             <path
               className="emblem-stroke"
               d="M180 138L216 180L180 222L144 180Z"
-              stroke="#D4AF37"
+              stroke="#38BDF8"
               strokeWidth="1.4"
             />
 
             {/* Living central flame dot */}
-            <circle cx="180" cy="180" r="5" fill="#D4AF37" />
+            <circle cx="180" cy="180" r="5" fill="#38BDF8" />
             <circle
               cx="180"
               cy="180"
               r="18"
-              stroke="rgba(212,175,55,0.38)"
+              stroke="rgba(56, 189, 248,0.38)"
               strokeWidth="1"
             />
           </svg>
         )}
       </animated.div>
 
-      <div className="font-mono-meta pointer-events-none absolute -bottom-2 text-[9px] text-[#A69E92]/75">
+      <div className="font-mono-meta pointer-events-none absolute -bottom-2 text-[9px] text-[#94A3B8]/75">
         Click to pulse
       </div>
     </div>

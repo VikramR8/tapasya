@@ -3,6 +3,7 @@ package com.tapasya.v01.backend.dto.progress;
 import com.tapasya.v01.backend.dto.question.QuestionPatternTagDto;
 import com.tapasya.v01.backend.entity.Difficulty;
 import com.tapasya.v01.backend.entity.Pattern;
+import com.tapasya.v01.backend.entity.PatternLayer;
 import com.tapasya.v01.backend.entity.Platform;
 import com.tapasya.v01.backend.entity.ProgressStatus;
 import com.tapasya.v01.backend.entity.Question;
@@ -21,7 +22,9 @@ public record RevisionItemResponse(
         String title,
         Platform platform,
         Difficulty difficulty,
+        PatternLayer layer,
         String problemUrl,
+        String keyTrick,
         int sheetOrder,
         List<QuestionPatternTagDto> patterns,
         ProgressStatus status,
@@ -51,7 +54,9 @@ public record RevisionItemResponse(
                 question.getTitle(),
                 question.getPlatform(),
                 question.getDifficulty(),
+                question.getLayer(),
                 question.getProblemUrl(),
+                question.getKeyTrick(),
                 question.getSheetOrder(),
                 patternDtos,
                 progress.getStatus(),

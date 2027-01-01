@@ -3,6 +3,7 @@ package com.tapasya.v01.backend.controller;
 import com.tapasya.v01.backend.dto.question.DisplayStatus;
 import com.tapasya.v01.backend.dto.question.QuestionResponse;
 import com.tapasya.v01.backend.entity.Difficulty;
+import com.tapasya.v01.backend.entity.PatternLayer;
 import com.tapasya.v01.backend.entity.Platform;
 import com.tapasya.v01.backend.security.UserPrincipal;
 import com.tapasya.v01.backend.service.QuestionService;
@@ -31,6 +32,7 @@ public class QuestionController {
             @RequestParam(required = false) String pattern,
             @RequestParam(required = false) Difficulty difficulty,
             @RequestParam(required = false) Platform platform,
+            @RequestParam(required = false) PatternLayer layer,
             @RequestParam(required = false) DisplayStatus status,
             @RequestParam(required = false) String search
     ) {
@@ -40,6 +42,7 @@ public class QuestionController {
                 pattern,
                 difficulty,
                 platform,
+                layer,
                 status,
                 search
         ));

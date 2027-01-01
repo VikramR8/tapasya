@@ -7,18 +7,18 @@ export function TapasyaMark({ className = "size-6" }) {
         width="26.5"
         height="26.5"
         rx="6.25"
-        fill="#161412"
-        stroke="#D4AF37"
-        strokeOpacity="0.45"
+        fill="#151F32"
+        stroke="#38BDF8"
+        strokeOpacity="0.55"
         strokeWidth="1.2"
       />
       <path
         d="M14 5.8L20.8 14L14 22.2L7.2 14L14 5.8Z"
-        stroke="#E8D5B5"
+        stroke="#E2E8F0"
         strokeWidth="1.35"
         strokeLinejoin="round"
       />
-      <circle cx="14" cy="14" r="2.2" fill="#D4AF37" />
+      <circle cx="14" cy="14" r="2.2" fill="#A78BFA" />
     </svg>
   )
 }
@@ -45,10 +45,37 @@ export function GfgLogo({ className = "size-4" }) {
   )
 }
 
-export function PlatformLogo({ platform, className = "size-5" }) {
-  return platform === "LEETCODE" ? (
-    <LeetCodeLogo className={className} />
-  ) : (
-    <GfgLogo className={className} />
+export function CsesLogo({ className = "size-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <rect x="3" y="3" width="8" height="8" rx="1.8" fill="#38BDF8" />
+      <rect x="13" y="3" width="8" height="8" rx="1.8" fill="#38BDF8" fillOpacity="0.45" />
+      <rect x="3" y="13" width="8" height="8" rx="1.8" fill="#38BDF8" fillOpacity="0.45" />
+      <rect x="13" y="13" width="8" height="8" rx="1.8" fill="#A78BFA" />
+    </svg>
   )
+}
+
+export function CpAlgoLogo({ className = "size-4" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M12 2.75L20.25 7.5V16.5L12 21.25L3.75 16.5V7.5L12 2.75Z"
+        stroke="#A78BFA"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 12L12 8.2L15 12L12 15.8L9 12Z"
+        fill="#38BDF8"
+      />
+    </svg>
+  )
+}
+
+export function PlatformLogo({ platform, className = "size-5" }) {
+  if (platform === "LEETCODE") return <LeetCodeLogo className={className} />
+  if (platform === "GFG") return <GfgLogo className={className} />
+  if (platform === "CSES") return <CsesLogo className={className} />
+  return <CpAlgoLogo className={className} />
 }

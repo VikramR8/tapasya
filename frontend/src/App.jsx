@@ -12,13 +12,17 @@ import { ProblemsPage } from "@/pages/ProblemsPage"
 import { ProfilePage } from "@/pages/ProfilePage"
 import { RevisionsPage } from "@/pages/RevisionsPage"
 import { RoadmapPage } from "@/pages/RoadmapPage"
+import { TopicDetailPage } from "@/pages/TopicDetailPage"
+import { TopicsPage } from "@/pages/TopicsPage"
 
-const APP_PATHS = new Set(["/problems", "/dashboard", "/revisions", "/roadmap", "/profile"])
-const ALL_PATHS = new Set(["/", "/auth", ...APP_PATHS])
+const EXACT_PATHS = new Set(["/", "/auth", "/topics", "/problems", "/dashboard", "/revisions", "/roadmap", "/profile"])
 
 function normalizePath(raw) {
   if (raw === "/overview") return "/dashboard"
-  return ALL_PATHS.has(raw) ? raw : "/"
+  if (raw.startsWith("/topics/") && raw.length > "/topics/".length) {
+    return raw.replace(/\/+$/, "")
+  }
+  return EXACT_PATHS.has(raw) ? raw : "/"
 }
 
 export default function App() {
@@ -74,11 +78,11 @@ export default function App() {
 
   if (initializing) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#0C0B0A] text-[#F4F1EA]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#0B1120] text-[#E2E8F0]">
         <div className="animate-pulse">
           <TapasyaMark className="size-10" />
         </div>
-        <div className="font-mono-meta text-[10px] text-[#A69E92]">
+        <div className="font-mono-meta text-[10px] text-[#94A3B8]">
           Loading Tapasya
         </div>
       </div>
@@ -87,7 +91,6 @@ export default function App() {
 
   let view
   if (path === "/") {
-    // Public landing page — accessible freely to BOTH logged-out and logged-in users!
     view = (
       <motion.div
         key="landing"
@@ -116,6 +119,9 @@ export default function App() {
     )
   } else {
     const activeAppPath = path === "/auth" ? "/dashboard" : path
+    const isTopicDetail = activeAppPath.startsWith("/topics/")
+    const topicSlug = isTopicDetail ? activeAppPath.slice("/topics/".length) : null
+
     view = (
       <motion.div
         key="app-shell"
@@ -142,10 +148,22 @@ export default function App() {
                   refreshKey={refreshKey}
                 />
               )}
+              {activeAppPath === "/topics" && (
+                <TopicsPage onNavigate={navigate} refreshKey={refreshKey} />
+              )}
+              {isTopicDetail && (
+                <TopicDetailPage
+                  key={topicSlug}
+                  slug={topicSlug}
+                  onNavigate={navigate}
+                  onDataChanged={handleDataChanged}
+                />
+              )}
               {activeAppPath === "/problems" && (
                 <ProblemsPage
                   key={JSON.stringify(problemFilters || {})}
                   initialFilters={problemFilters}
+                  onNavigate={navigate}
                   onDataChanged={handleDataChanged}
                 />
               )}
@@ -154,6 +172,7 @@ export default function App() {
               )}
               {activeAppPath === "/roadmap" && (
                 <RoadmapPage
+                  onNavigate={navigate}
                   onFilterProblems={handleFilterProblems}
                   refreshKey={refreshKey}
                 />

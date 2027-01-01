@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { BookOpen, Check, ExternalLink, Lightbulb, RotateCcw, Sparkles, X } from "lucide-react"
+import { BookOpen, Check, ExternalLink, Eye, EyeOff, Lightbulb, RotateCcw, Sparkles, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { DifficultyBadge, PlatformPill, StatusBadge } from "@/components/ui/badges"
+import { DifficultyBadge, LayerBadge, PlatformPill, StatusBadge } from "@/components/ui/badges"
 import { Textarea } from "@/components/ui/primitives"
 import { logQuestionAttempt, resetQuestionProgress, updateQuestionNotes } from "@/api/tapasyaApi"
 import { useToast } from "@/context/ToastContext"
@@ -43,6 +43,7 @@ function ModalContent({ question, onClose, onSaved }) {
   const [notes, setNotes] = useState(question.notes || "")
   const [saving, setSaving] = useState(false)
   const [resetting, setResetting] = useState(false)
+  const [showTrick, setShowTrick] = useState(false)
   const [error, setError] = useState("")
 
   const hasProgress = question.status && question.status !== "PENDING"
@@ -130,6 +131,7 @@ function ModalContent({ question, onClose, onSaved }) {
             </span>
             <PlatformPill platform={question.platform} href={question.problemUrl} />
             <DifficultyBadge difficulty={question.difficulty} />
+            {question.layer === "GOD_TIER" && <LayerBadge layer={question.layer} />}
             <StatusBadge status={question.status} />
           </div>
           <h2 className="font-heading text-xl font-semibold leading-snug tracking-tight text-foreground">
@@ -155,7 +157,35 @@ function ModalContent({ question, onClose, onSaved }) {
         </button>
       </div>
 
-      <form onSubmit={handleLogAttempt} className="mt-6 space-y-5">
+      {question.keyTrick && (
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={() => setShowTrick((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-md border border-gold/25 bg-gold-soft px-2.5 py-1 font-mono text-[10px] font-medium tracking-[0.08em] text-gold uppercase transition-colors hover:border-gold/50"
+          >
+            {showTrick ? <EyeOff className="size-3" /> : <Eye className="size-3" />}
+            {showTrick ? "Hide Key Trick" : "Reveal Key Trick"}
+          </button>
+          <AnimatePresence>
+            {showTrick && (
+              <motion.p
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden pt-2 text-xs leading-relaxed text-muted-foreground"
+              >
+                <span className="block rounded-lg border border-gold/20 bg-background/60 px-3 py-2 text-foreground/90">
+                  {question.keyTrick}
+                </span>
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
+
+      <form onSubmit={handleLogAttempt} className="mt-5 space-y-5">
         <div className="space-y-2.5">
           <div className="flex items-center justify-between text-xs font-medium text-muted-foreground">
             <span>Select solve type</span>

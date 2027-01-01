@@ -22,7 +22,7 @@ export function TextMorph({ words, interval = 2800, className = "" }) {
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
           transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
-          className="col-start-1 row-start-1 italic text-[#D4AF37]"
+          className="col-start-1 row-start-1 italic text-[#38BDF8]"
         >
           {words[index]}
         </motion.span>

@@ -2,5 +2,7 @@ package com.tapasya.v01.backend.entity;
 
 public enum Platform {
     LEETCODE,
-    GFG
+    GFG,
+    CSES,
+    CP_ALGORITHMS
 }

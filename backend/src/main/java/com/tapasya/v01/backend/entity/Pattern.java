@@ -2,6 +2,8 @@ package com.tapasya.v01.backend.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.ForeignKey;
 import jakarta.persistence.GeneratedValue;
@@ -49,6 +51,10 @@ public class Pattern {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_id", foreignKey = @ForeignKey(name = "fk_patterns_parent"))
     private Pattern parent;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "layer", length = 30, columnDefinition = "VARCHAR(30)")
+    private PatternLayer layer;
 
     @Column(name = "display_order", nullable = false)
     @Builder.Default

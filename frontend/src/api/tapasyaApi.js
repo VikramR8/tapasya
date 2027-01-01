@@ -4,6 +4,14 @@ export function fetchPatterns() {
   return apiRequest("/api/patterns")
 }
 
+export function fetchTopics() {
+  return apiRequest("/api/topics")
+}
+
+export function fetchTopicDetail(slug) {
+  return apiRequest(`/api/topics/${encodeURIComponent(slug)}`)
+}
+
 export function fetchQuestions(filters = {}) {
   const params = new URLSearchParams()
   Object.entries(filters).forEach(([key, value]) => {

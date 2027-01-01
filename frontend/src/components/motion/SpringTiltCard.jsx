@@ -56,7 +56,7 @@ export function SpringTiltCard({
         transformStyle: "preserve-3d",
       }}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-[#D4AF37]/15 bg-[#161412] transition-colors duration-300 hover:border-[#D4AF37]/35",
+        "group relative overflow-hidden rounded-2xl border border-[#38BDF8]/15 bg-[#151F32] transition-colors duration-300 hover:border-[#38BDF8]/35",
         className
       )}
     >
@@ -70,10 +70,10 @@ export function SpringTiltCard({
             className="border-beam-spin absolute top-1/2 left-1/2 h-[220%] w-[220%] -translate-x-1/2 -translate-y-1/2"
             style={{
               background:
-                "conic-gradient(from 0deg, transparent 0deg, transparent 310deg, rgba(232,213,181,0.18) 334deg, #D4AF37 352deg, transparent 360deg)",
+                "conic-gradient(from 0deg, transparent 0deg, transparent 310deg, rgba(167, 139, 250,0.18) 334deg, #38BDF8 352deg, transparent 360deg)",
             }}
           />
-          <div className="absolute inset-[1px] rounded-[15px] bg-[#161412]" />
+          <div className="absolute inset-[1px] rounded-[15px] bg-[#151F32]" />
         </div>
       )}
 
@@ -84,7 +84,7 @@ export function SpringTiltCard({
         style={{
           opacity: "var(--spot-opacity, 0)",
           background:
-            "radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(212, 175, 55, 0.12), rgba(74, 21, 37, 0.08) 42%, transparent 72%)",
+            "radial-gradient(360px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(56, 189, 248, 0.12), rgba(167, 139, 250, 0.08) 42%, transparent 72%)",
         }}
       />
 

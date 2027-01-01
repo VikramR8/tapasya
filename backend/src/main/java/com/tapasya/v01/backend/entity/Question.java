@@ -51,15 +51,22 @@ public class Question {
     private String title;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, columnDefinition = "VARCHAR(20)")
     private Platform platform;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, columnDefinition = "VARCHAR(20)")
     private Difficulty difficulty;
 
     @Column(name = "problem_url", nullable = false, length = 500)
     private String problemUrl;
+
+    @Column(name = "key_trick", length = 500)
+    private String keyTrick;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "layer", length = 30, columnDefinition = "VARCHAR(30)")
+    private PatternLayer layer;
 
     @Column(name = "sheet_order", nullable = false)
     private Integer sheetOrder;
